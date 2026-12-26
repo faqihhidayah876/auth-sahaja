@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Models\OAuthClient;
 use App\Services\AuditLogger;
+use Carbon\Carbon;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Event;
@@ -28,9 +29,12 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        Passport::tokensExpireIn(now()->addDays(15));
-        Passport::refreshTokensExpireIn(now()->addDays(30));
-        Passport::personalAccessTokensExpireIn(now()->addMonths(6));
+        // Practically permanent (until end of 2036) while staying safely below the 32-bit i386 Y2038 limit (Jan 19, 2038).
+        $longLivedExpiry = Carbon::create(2036, 12, 31, 23, 59, 59);
+
+        Passport::tokensExpireIn($longLivedExpiry);
+        Passport::refreshTokensExpireIn($longLivedExpiry);
+        Passport::personalAccessTokensExpireIn($longLivedExpiry);
         Passport::$passwordGrantEnabled = false;
         Passport::useClientModel(OAuthClient::class);
         Passport::tokensCan(config('sahaja.oauth_scope_descriptions', [

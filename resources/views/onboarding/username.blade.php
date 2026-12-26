@@ -31,11 +31,11 @@
                 return { state: 'ok', ok: true, msg: 'Format tersedia untuk diklaim.' };
             }
         }"
-        class="mx-auto flex min-h-[calc(100vh-4rem)] max-w-[1180px] items-center px-5 py-10 sm:px-8"
+        class="mx-auto flex min-h-[calc(100vh-4rem)] w-full max-w-[1180px] items-center px-4 py-8 sm:px-8 sm:py-10"
     >
-        <div class="grid w-full gap-8 lg:grid-cols-12">
+        <div class="grid w-full grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
             <!-- Left: Claim Form -->
-            <div class="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-7 sm:p-9 shadow-console lg:col-span-7">
+            <div class="min-w-0 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 sm:p-9 shadow-console lg:col-span-7">
                 <p class="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[var(--brand-500)]">ONBOARDING / STEP 01</p>
                 <h1 class="mt-2 text-2xl font-bold tracking-[-0.02em] text-[var(--text-primary)]">
                     Klaim Username SAHAJA ID
@@ -125,7 +125,7 @@
             </div>
 
             <!-- Right: Real-Time Identity Card Preview -->
-            <div class="lg:col-span-5">
+            <div class="min-w-0 lg:col-span-5">
                 <div class="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-code)] p-6 text-slate-100 shadow-console">
                     <div class="flex items-center justify-between border-b border-white/10 pb-4">
                         <span class="font-mono text-[11px] uppercase tracking-[0.1em] text-blue-300">IDENTITY CARD PREVIEW</span>

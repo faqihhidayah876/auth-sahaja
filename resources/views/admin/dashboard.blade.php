@@ -31,21 +31,21 @@
     </div>
 
     <!-- Chart + Top Clients -->
-    <div class="mt-6 grid gap-6 lg:grid-cols-12">
-        <div class="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 shadow-console lg:col-span-8">
-            <div class="flex items-center justify-between gap-3">
+    <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div class="min-w-0 overflow-hidden rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 sm:p-6 shadow-console lg:col-span-8">
+            <div class="flex flex-wrap items-center justify-between gap-3">
                 <div>
                     <p class="font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--brand-500)]">TELEMETRY</p>
                     <h2 class="mt-0.5 text-sm font-semibold text-[var(--text-primary)]">Tren Login 14 Hari Terakhir</h2>
                 </div>
                 <x-badge variant="scope">event: login</x-badge>
             </div>
-            <div class="mt-5 h-64">
+            <div class="mt-5 h-64 w-full min-w-0">
                 <canvas id="loginTrendChart"></canvas>
             </div>
         </div>
 
-        <div class="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 shadow-console lg:col-span-4">
+        <div class="min-w-0 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 sm:p-6 shadow-console lg:col-span-4">
             <p class="font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--brand-500)]">RANKING</p>
             <h2 class="mt-0.5 text-sm font-semibold text-[var(--text-primary)]">Top OAuth Clients</h2>
 

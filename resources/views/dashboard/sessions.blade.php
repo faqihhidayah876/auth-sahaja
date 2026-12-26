@@ -73,7 +73,11 @@
                                     {{ $token->created_at?->format('d M Y H:i') }}
                                 </td>
                                 <td class="px-5 py-3.5 font-mono text-xs text-[var(--text-secondary)] whitespace-nowrap">
-                                    {{ $token->expires_at?->diffForHumans() ?? '—' }}
+                                    @if (! $token->expires_at || $token->expires_at->greaterThan(now()->addYear()))
+                                        <x-badge variant="success">Permanen (s/d {{ $token->expires_at?->format('Y') ?? '2036' }})</x-badge>
+                                    @else
+                                        {{ $token->expires_at->diffForHumans() }}
+                                    @endif
                                 </td>
                                 <td class="px-5 py-3.5 text-right whitespace-nowrap">
                                     <form id="revoke-session-{{ $token->id }}" method="POST" action="{{ route('dashboard.sessions.revoke', $token->id) }}">

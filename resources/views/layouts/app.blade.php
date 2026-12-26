@@ -160,16 +160,16 @@
 
     @if (! View::hasSection('hide_footer'))
         <footer class="border-t border-[var(--border-hairline)] bg-[var(--bg-surface)]/50">
-            <div class="mx-auto max-w-[1180px] px-5 py-12 sm:px-8">
-                <div class="grid gap-8 md:grid-cols-3">
-                    <div>
+            <div class="mx-auto w-full max-w-[1180px] px-4 py-10 sm:px-8 sm:py-12">
+                <div class="grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-8">
+                    <div class="min-w-0">
                         <x-sahaja-logo size="sm" />
                         <p class="mt-3 max-w-xs text-xs leading-relaxed text-[var(--text-secondary)]">
                             Identity Provider &amp; OAuth2 Server terpusat untuk seluruh ekosistem SAHAJA Suite. Satu akun permanen tanpa password tambahan.
                         </p>
                     </div>
 
-                    <div>
+                    <div class="min-w-0">
                         <p class="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[var(--text-muted)]">Navigasi</p>
                         <ul class="mt-3 space-y-2 text-xs text-[var(--text-secondary)]">
                             <li><a href="{{ route('landing') }}#ekosistem" class="hover:text-[var(--text-primary)] transition-colors">Ekosistem Terhubung</a></li>
@@ -178,11 +178,11 @@
                         </ul>
                     </div>
 
-                    <div>
+                    <div class="min-w-0">
                         <p class="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[var(--text-muted)]">Status Sistem</p>
-                        <div class="mt-3 inline-flex items-center gap-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-2 font-mono text-xs text-[var(--text-primary)]">
-                            <span class="h-2 w-2 rounded-full bg-[var(--brand-500)]"></span>
-                            <span>auth.sahaja-ai.my.id &middot; Operational</span>
+                        <div class="mt-3 inline-flex max-w-full items-center gap-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-2 font-mono text-xs text-[var(--text-primary)]">
+                            <span class="h-2 w-2 shrink-0 rounded-full bg-[var(--brand-500)]"></span>
+                            <span class="break-all sm:break-normal">auth.sahaja-ai.my.id &middot; Operational</span>
                         </div>
                         <p class="mt-3 font-mono text-[11px] text-[var(--text-muted)]">
                             &copy; 2026 SAHAJA Suite. All rights reserved.

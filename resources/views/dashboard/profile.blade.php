@@ -12,9 +12,9 @@
         description="Identitas permanen Anda dikunci lintas aplikasi; Anda dapat memperbarui nama tampilan."
     />
 
-    <div class="mt-6 grid gap-6 lg:grid-cols-12">
+    <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
         <!-- Permanent Identity (Readonly) -->
-        <div class="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 shadow-console lg:col-span-6">
+        <div class="min-w-0 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 sm:p-6 shadow-console lg:col-span-6">
             <p class="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[var(--brand-500)]">IDENTITAS PERMANEN</p>
             <h2 class="mt-1 text-base font-semibold text-[var(--text-primary)]">Data Terkunci</h2>
 
@@ -44,7 +44,7 @@
         </div>
 
         <!-- Editable Display Name -->
-        <div class="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 shadow-console lg:col-span-6">
+        <div class="min-w-0 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 sm:p-6 shadow-console lg:col-span-6">
             <p class="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[var(--brand-500)]">DETAIL TAMPILAN</p>
             <h2 class="mt-1 text-base font-semibold text-[var(--text-primary)]">Perbarui Nama</h2>
 

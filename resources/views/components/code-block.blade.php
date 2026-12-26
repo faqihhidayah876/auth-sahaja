@@ -14,9 +14,9 @@
             setTimeout(() => this.copied = false, 1500);
         }
     }"
-    {{ $attributes->merge(['class' => 'overflow-hidden rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-code)] text-slate-200 shadow-console']) }}
+    {{ $attributes->merge(['class' => 'w-full max-w-full min-w-0 overflow-hidden rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-code)] text-slate-200 shadow-console']) }}
 >
-    <div class="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-2.5">
+    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 px-4 py-2.5">
         <div class="flex items-center gap-2.5 min-w-0">
             <div class="flex items-center gap-1.5">
                 <span class="h-2.5 w-2.5 rounded-full bg-white/15"></span>

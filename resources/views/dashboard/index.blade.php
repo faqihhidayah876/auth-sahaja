@@ -20,9 +20,9 @@
     </x-page-header>
 
     <!-- Identity Passport Card -->
-    <div class="mt-6 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 shadow-console">
-        <div class="grid gap-6 md:grid-cols-12 md:items-center">
-            <div class="flex items-center gap-4 md:col-span-6">
+    <div class="mt-6 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 sm:p-6 shadow-console">
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-12 md:items-center">
+            <div class="flex min-w-0 items-center gap-4 md:col-span-6">
                 @if ($user->avatar)
                     <img
                         src="{{ $user->avatar }}"
@@ -44,7 +44,7 @@
                 </div>
             </div>
 
-            <div class="space-y-2.5 md:col-span-6">
+            <div class="min-w-0 space-y-2.5 md:col-span-6">
                 <x-copy-field
                     label="Alamat SAHAJA ID"
                     :value="$user->sahaja_email"

@@ -35,10 +35,10 @@
 
     <div
         x-data="clientForm(@js($clientFormConfig))"
-        class="mt-6 grid gap-6 lg:grid-cols-12"
+        class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12"
     >
         <!-- Left: Form -->
-        <div class="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 shadow-console lg:col-span-7">
+        <div class="min-w-0 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 sm:p-6 shadow-console lg:col-span-7">
             <form
                 method="POST"
                 action="{{ $client ? route('admin.clients.update', $client) : route('admin.clients.store') }}"
@@ -198,8 +198,8 @@
         </div>
 
         <!-- Right: Live Integration Preview -->
-        <div class="space-y-4 lg:col-span-5">
-            <div class="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 shadow-console">
+        <div class="min-w-0 w-full max-w-full space-y-4 lg:col-span-5">
+            <div class="min-w-0 w-full max-w-full overflow-hidden rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 shadow-console">
                 <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-[var(--brand-500)]">LIVE INTEGRATION PREVIEW</p>
                 <h2 class="mt-1 text-sm font-semibold text-[var(--text-primary)]" x-text="name || 'OAuth Client Baru'"></h2>
                 <p class="mt-1 text-xs text-[var(--text-secondary)]">

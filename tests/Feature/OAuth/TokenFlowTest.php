@@ -78,6 +78,15 @@ class TokenFlowTest extends TestCase
             'refresh_token',
         ]);
 
+        // Verify long-lived ~10-year token expiry (safe for 32-bit i386 timestamps < Jan 2038)
+        $expiresIn = (int) $tokenResponse->json('expires_in');
+        $this->assertGreaterThanOrEqual(315360000, $expiresIn);
+
+        $issuedToken = Token::where('user_id', $user->id)->where('revoked', false)->latest('created_at')->first();
+        $this->assertNotNull($issuedToken);
+        $this->assertTrue($issuedToken->expires_at->greaterThan(now()->addYears(9)));
+        $this->assertTrue($issuedToken->expires_at->lessThan(\Carbon\Carbon::create(2038, 1, 1)));
+
         // Also test /oauth/revoke
         $accessToken = $tokenResponse->json('access_token');
         $revokeResponse = $this->post('/oauth/revoke', [

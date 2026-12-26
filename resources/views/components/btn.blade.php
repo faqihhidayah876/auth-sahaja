@@ -17,9 +17,9 @@
     };
 
     $sizes = match ($size) {
-        'sm' => 'px-3 py-1.5 text-xs',
-        'lg' => 'px-5 py-3 text-sm font-semibold',
-        default => 'px-4 py-2 text-sm',
+        'sm' => 'min-h-[36px] px-3 py-1.5 text-xs',
+        'lg' => 'min-h-[44px] px-5 py-3 text-sm font-semibold',
+        default => 'min-h-[42px] px-4 py-2 text-sm',
     };
 
     $classes = "{$base} {$variants} {$sizes}";
