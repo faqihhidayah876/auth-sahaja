@@ -1,66 +1,186 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# SAHAJA ID (`auth.sahaja-ai.my.id`)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Identity Provider (IdP) & OAuth2 / SSO Server terpusat untuk seluruh ekosistem **SAHAJA Suite** (SAHAJA AI, Cloud Sahaja, SAHAJA Mail, SAHAJA Store, dan aplikasi lanjutan).
 
-## About Laravel
+- **Auth**: Google OAuth (Laravel Socialite) — tanpa password, tanpa form registrasi manual.
+- **Identitas permanen**: `{username}@sahaja-ai.my.id` dengan validasi reserved usernames.
+- **OAuth2 Server**: Laravel Passport 12, RSA-2048, Authorization Code + PKCE, first-party auto-approve, validasi exact-match `redirect_uri`.
+- **Database**: SQLite3 WAL mode (`busy_timeout=5000`, `synchronous=NORMAL`).
+- **UI**: Tailwind CSS v4 + Alpine.js + Chart.js (dark/light mode, build di laptop, commit `public/build`).
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 1. Setup Lokal (Development)
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+```bash
+cp .env.example .env
+composer install
+php artisan key:generate
+touch database/database.sqlite
+php artisan migrate
+php artisan passport:keys --length=2048 --force
+npm install
+npm run build
+```
 
-## Learning Laravel
+Isi kredensial Google OAuth di `.env`:
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+```env
+APP_URL=http://localhost:8000
+GOOGLE_CLIENT_ID=your-google-client-id
+GOOGLE_CLIENT_SECRET=your-google-client-secret
+GOOGLE_REDIRECT_URI="${APP_URL}/auth/google/callback"
+```
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+Jalankan server lokal:
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+```bash
+php artisan serve
+```
 
-## Laravel Sponsors
+Promosikan akun Anda menjadi admin (setelah login Google pertama kali):
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+```bash
+php artisan sahaja:make-admin emailanda@gmail.com
+```
 
-### Premium Partners
+Jalankan test suite:
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+```bash
+php artisan test
+```
 
-## Contributing
+---
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## 2. Membuat OAuth Client
 
-## Code of Conduct
+1. Login sebagai administrator dan buka `/admin/clients`.
+2. Klik **+ Tambah Client**.
+3. Isi:
+   - **Nama Aplikasi** (misal: `SAHAJA Mail`)
+   - **Redirect URIs** (exact-match, satu URL per baris, tanpa wildcard `*`)
+   - **Allowed Scopes** (`openid`, `profile`, `email`)
+   - **First-Party Client** (centang untuk aplikasi resmi SAHAJA Suite agar auto-approve)
+   - **Public Client (PKCE Only)** (centang hanya untuk SPA/mobile tanpa `client_secret`)
+4. Setelah disimpan, salin **Client ID** dan **Client Secret** (secret hanya ditampilkan sekali).
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### Daftar Client Resmi SAHAJA Suite
 
-## Security Vulnerabilities
+| Client Name  | Redirect URI                                              | Scopes               | First-Party |
+|--------------|-----------------------------------------------------------|----------------------|-------------|
+| SAHAJA Mail  | `https://tempmail.sahaja-ai.my.id/auth/sahaja-id/callback`| `openid profile email` | `true`    |
+| Cloud Sahaja | `https://cloud.sahaja-ai.my.id/auth/sahaja-id/callback`   | `openid profile email` | `true`    |
+| SAHAJA AI    | `https://sahaja-ai.my.id/auth/sahaja-id/callback`         | `openid profile email` | `true`    |
+| SAHAJA Store | `https://store.sahaja-ai.my.id/auth/sahaja-id/callback`   | `openid profile email` | `true`    |
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+---
 
-## License
+## 3. Panduan Integrasi Client (OAuth2 + PKCE)
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### Step 1: Redirect pengguna ke `/oauth/authorize`
+
+Generate `code_verifier` (random 64–128 char) dan `code_challenge = base64url(sha256(code_verifier))`, simpan `state` dan `code_verifier` di session client, lalu redirect:
+
+```text
+GET https://auth.sahaja-ai.my.id/oauth/authorize
+    ?client_id={CLIENT_ID}
+    &redirect_uri={EXACT_REDIRECT_URI}
+    &response_type=code
+    &scope=openid%20profile%20email
+    &state={RANDOM_STATE}
+    &code_challenge={CODE_CHALLENGE}
+    &code_challenge_method=S256
+```
+
+### Step 2: Tukar `code` menjadi token di `/oauth/token`
+
+```http
+POST https://auth.sahaja-ai.my.id/oauth/token
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=authorization_code
+&client_id={CLIENT_ID}
+&client_secret={CLIENT_SECRET}
+&redirect_uri={EXACT_REDIRECT_URI}
+&code={AUTH_CODE}
+&code_verifier={ORIGINAL_CODE_VERIFIER}
+```
+
+Response:
+
+```json
+{
+  "token_type": "Bearer",
+  "expires_in": 1296000,
+  "access_token": "eyJ...",
+  "refresh_token": "def50200..."
+}
+```
+
+### Step 3: Ambil User Info dari `/api/user`
+
+```http
+GET https://auth.sahaja-ai.my.id/api/user
+Authorization: Bearer {ACCESS_TOKEN}
+Accept: application/json
+```
+
+Response (`200 OK`, wajib scope `openid`):
+
+```json
+{
+  "id": 1,
+  "name": "Faqih Hidayah",
+  "username": "faqih",
+  "sahaja_email": "faqih@sahaja-ai.my.id",
+  "email": "vaaaqee@gmail.com",
+  "avatar": "https://lh3.googleusercontent.com/...",
+  "email_verified": true,
+  "is_admin": false
+}
+```
+
+### Refresh & Revoke Token
+
+- **Refresh**: `POST /oauth/token` dengan `grant_type=refresh_token`, `refresh_token`, `client_id`, `client_secret`.
+- **Revoke**: `POST /oauth/revoke` dengan `token`, `client_id`, `client_secret`.
+
+---
+
+## 4. Deployment Notes (Debian 12 i386 / PHP 8.2-FPM / SQLite WAL)
+
+Server produksi **tidak memiliki Node.js**. Selalu build aset di laptop sebelum push:
+
+```bash
+npm run build
+git add .
+git commit -m "build: update frontend assets"
+git push origin main
+```
+
+Di server (`/var/www/auth-sahaja`):
+
+```bash
+git pull
+composer install --no-dev --optimize-autoloader
+php artisan migrate --force
+php artisan optimize:clear
+php artisan config:cache
+php artisan route:cache
+php artisan view:cache
+sudo systemctl reload php8.2-fpm
+```
+
+### Permission Penting (SQLite & Passport Keys)
+
+```bash
+sudo chown -R faqih:www-data database/ storage/ bootstrap/cache/
+sudo chmod -R 775 database/ storage/ bootstrap/cache/
+sudo chmod 664 database/database.sqlite
+sudo -u www-data sqlite3 database/database.sqlite "PRAGMA journal_mode=WAL;"
+
+php artisan passport:keys --length=2048 --force
+sudo chown faqih:www-data storage/oauth-private.key storage/oauth-public.key
+sudo chmod 660 storage/oauth-private.key
+sudo chmod 644 storage/oauth-public.key
+```
