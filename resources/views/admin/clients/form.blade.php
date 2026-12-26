@@ -16,6 +16,14 @@
     }
     $selectedScopes = (array) old('scopes', $client?->scopes ?? $availableScopes);
     $appUrl = rtrim(config('app.url', 'https://auth.sahaja-ai.my.id'), '/');
+    $clientFormConfig = [
+        'name' => (string) old('name', $client?->name ?? ''),
+        'urisRaw' => (string) $uriText,
+        'scopes' => array_values($selectedScopes),
+        'isPublic' => (bool) old('is_public', $client ? ! $client->confidential() : false),
+        'clientId' => $client ? (string) $client->id : '{CLIENT_ID}',
+        'appUrl' => $appUrl,
+    ];
 @endphp
 
 @section('content')
@@ -26,44 +34,7 @@
     />
 
     <div
-        x-data="{
-            name: @js(old('name', $client?->name ?? '')),
-            urisRaw: @js($uriText),
-            scopes: @js(array_values($selectedScopes)),
-            isPublic: @js((bool) old('is_public', $client ? ! $client->confidential() : false)),
-            clientId: @js($client ? (string) $client->id : '{CLIENT_ID}'),
-            appUrl: @js($appUrl),
-            get firstUri() {
-                const lines = this.urisRaw.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
-                return lines[0] || 'https://app.sahaja-ai.my.id/auth/sahaja-id/callback';
-            },
-            get scopeString() {
-                return (this.scopes.length ? this.scopes : ['openid']).join(' ');
-            },
-            get authorizeUrl() {
-                return this.appUrl + '/oauth/authorize\n'
-                    + '  ?client_id=' + this.clientId + '\n'
-                    + '  &redirect_uri=' + encodeURIComponent(this.firstUri) + '\n'
-                    + '  &response_type=code\n'
-                    + '  &scope=' + encodeURIComponent(this.scopeString) + '\n'
-                    + '  &state=RANDOM_STATE\n'
-                    + '  &code_challenge=PKCE_S256_CHALLENGE\n'
-                    + '  &code_challenge_method=S256';
-            },
-            get tokenCurl() {
-                let cmd = 'curl -X POST ' + this.appUrl + '/oauth/token \\\n'
-                    + '  -H "Content-Type: application/x-www-form-urlencoded" \\\n'
-                    + '  -d "grant_type=authorization_code" \\\n'
-                    + '  -d "client_id=' + this.clientId + '" \\\n';
-                if (!this.isPublic) {
-                    cmd += '  -d "client_secret=YOUR_CLIENT_SECRET" \\\n';
-                }
-                cmd += '  -d "redirect_uri=' + this.firstUri + '" \\\n'
-                    + '  -d "code=AUTH_CODE" \\\n'
-                    + '  -d "code_verifier=ORIGINAL_VERIFIER"';
-                return cmd;
-            }
-        }"
+        x-data="clientForm(@js($clientFormConfig))"
         class="mt-6 grid gap-6 lg:grid-cols-12"
     >
         <!-- Left: Form -->
