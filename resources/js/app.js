@@ -8,8 +8,8 @@ document.addEventListener('alpine:init', () => {
     const stored = localStorage.getItem('sahaja_id_dark');
 
     Alpine.store('theme', {
-        // Default to dark when no preference is stored
-        dark: stored === null ? true : stored === 'true',
+        // Default to Light Mode; only enable dark when explicitly saved
+        dark: stored === 'true',
 
         init() {
             this.apply();
@@ -84,6 +84,25 @@ document.addEventListener('alpine:init', () => {
             );
 
             return lines.join('\n');
+        },
+    }));
+
+    Alpine.data('accountChooser', (config = {}) => ({
+        loading: false,
+        statusText: '',
+        clientName: config.clientName ?? 'aplikasi',
+
+        selectAccount(url, label = null) {
+            if (this.loading || !url) return;
+            this.loading = true;
+            this.statusText = label || `Mengalihkan ke ${this.clientName}...`;
+
+            const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const delay = prefersReduced ? 150 : 700;
+
+            setTimeout(() => {
+                window.location.href = url;
+            }, delay);
         },
     }));
 });

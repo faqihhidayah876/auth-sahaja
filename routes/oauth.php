@@ -17,7 +17,7 @@ Route::post('/revoke', [RevokeController::class, 'revoke'])
     ->name('revoke');
 
 Route::get('/authorize', [AuthorizationController::class, 'authorize'])
-    ->middleware(['web', 'throttle:auth-flow', 'validate_oauth_client'])
+    ->middleware(['web', 'throttle:auth-flow', 'validate_oauth_client', 'intercept_oauth_authorize'])
     ->name('authorizations.authorize');
 
 $guard = config('passport.guard', 'web');

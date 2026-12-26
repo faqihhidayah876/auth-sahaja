@@ -25,6 +25,7 @@ class TokenFlowTest extends TestCase
             'state' => 'pkce-state',
             'code_challenge' => $challenge,
             'code_challenge_method' => 'S256',
+            'account_confirmed' => 1,
         ]);
 
         $response = $this->actingAs($user)->get("/oauth/authorize?{$query}");

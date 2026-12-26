@@ -76,12 +76,12 @@
     "src": "node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-vietnamese-500-normal.woff2"
   },
   "resources/css/app.css": {
-    "file": "assets/app-CiIKAwXi.css",
+    "file": "assets/app-C9tc-vIK.css",
     "src": "resources/css/app.css",
     "isEntry": true
   },
   "resources/js/app.js": {
-    "file": "assets/app-BWk0vXz1.js",
+    "file": "assets/app-DpS-8iSl.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true

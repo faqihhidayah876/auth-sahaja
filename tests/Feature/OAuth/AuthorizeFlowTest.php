@@ -49,6 +49,7 @@ class AuthorizeFlowTest extends TestCase
             'state' => 'state-12345',
             'code_challenge' => $challenge,
             'code_challenge_method' => 'S256',
+            'account_confirmed' => 1,
         ]);
 
         $response = $this->actingAs($user)->get("/oauth/authorize?{$query}");
@@ -74,6 +75,7 @@ class AuthorizeFlowTest extends TestCase
             'response_type' => 'code',
             'scope' => 'openid email',
             'state' => 'state-ext',
+            'account_confirmed' => 1,
         ]);
 
         $response = $this->actingAs($user)->get("/oauth/authorize?{$query}");

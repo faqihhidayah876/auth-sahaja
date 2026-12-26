@@ -4,8 +4,11 @@ namespace App\Http\Controllers\Onboarding;
 
 use App\Http\Controllers\Controller;
 use App\Services\AuditLogger;
+use App\Services\KnownAccountsCookie;
+use App\Services\OAuthOriginResolver;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cookie;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -66,10 +69,17 @@ class UsernameController extends Controller
             'sahaja_email' => "{$username}@{$domain}",
         ])->save();
 
+        Cookie::queue(KnownAccountsCookie::remember($request, $user));
         AuditLogger::usernameBound($user);
+
+        $intendedOAuth = $request->session()->pull('oauth_intended_url');
+        if (is_string($intendedOAuth) && OAuthOriginResolver::isSafeInternalReturnUrl($intendedOAuth)) {
+            $request->session()->forget('oauth_origin');
+
+            return redirect()->to(OAuthOriginResolver::ensureAccountConfirmed($intendedOAuth));
+        }
 
         return redirect()->intended(route('dashboard'))
             ->with('success', "Identitas {$user->sahaja_email} berhasil dibuat.");
     }
 }
-

@@ -14,8 +14,7 @@
 <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
 <script>
     (function () {
-        var stored = localStorage.getItem('sahaja_id_dark');
-        if (stored === null || stored === 'true') {
+        if (localStorage.getItem('sahaja_id_dark') === 'true') {
             document.documentElement.classList.add('dark');
         }
     })();

@@ -2,6 +2,7 @@
 
 use App\Http\Middleware\EnsureHasUsername;
 use App\Http\Middleware\EnsureIsAdmin;
+use App\Http\Middleware\InterceptOAuthAuthorize;
 use App\Http\Middleware\ValidateOAuthClient;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -32,6 +33,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'admin' => EnsureIsAdmin::class,
             'has_username' => EnsureHasUsername::class,
             'validate_oauth_client' => ValidateOAuthClient::class,
+            'intercept_oauth_authorize' => InterceptOAuthAuthorize::class,
             'scopes' => CheckScopes::class,
             'scope' => CheckForAnyScope::class,
         ]);

@@ -3,13 +3,13 @@
         abort(403, 'OAuth client tidak aktif.');
     }
     $shouldAutoApprove = $client->isFirstParty() && $request->query('prompt') !== 'consent';
+    $consentBackUrl = \App\Services\OAuthOriginResolver::resolve($request, $client, (string) $request->query('redirect_uri', ''));
 @endphp
-@extends('layouts.app')
+@extends('layouts.auth')
 
 @section('title', 'Izin Akses — SAHAJA ID')
-@section('back_url', route('dashboard'))
-@section('back_label', 'Dashboard')
-@section('hide_footer', '1')
+@section('back_url', $consentBackUrl)
+@section('back_aria', 'Kembali ke '.$client->name)
 
 @section('content')
     <div

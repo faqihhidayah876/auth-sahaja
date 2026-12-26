@@ -60,6 +60,7 @@ class AuditLogTest extends TestCase
             'response_type' => 'code',
             'scope' => 'openid email',
             'state' => 'audit-state',
+            'account_confirmed' => 1,
         ]);
 
         $this->actingAs($user)->get("/oauth/authorize?{$query}")->assertRedirect();
